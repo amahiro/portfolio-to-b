@@ -5,11 +5,27 @@ type Career = {
   company: string;
   tasks: string[];
   env: string[];
-  team: string;
+  /** 人数が分からないときは書かない（チーム規模の表示ごと消える） */
+  team?: string;
 };
 
-// 職務経歴書（2026年9月）の Web 制作の職歴。会社名は伏せ、事業内容で書く
+// 職務経歴書（2026年12月）の Web 制作の職歴。会社名は伏せ、事業内容で書く
 const careers: Career[] = [
+  {
+    period: "2026年11月〜2026年12月",
+    employment: "業務委託",
+    title: "予約サイトのディレクション",
+    company: "レジャー施設運営会社",
+    tasks: [
+      "全国に施設を持つ企業の自社予約サイトで、リニューアルに伴うディレクションを担当",
+      "予約サイトに関する各施設からの問い合わせについて、対応状況の管理と完了までの進行",
+      "リニューアル前後の検索画面や絞り込み条件の比較、改善点の整理",
+      "施設スタッフ向けマニュアルサイトの企画、画面構成と導線の設計・提案",
+      "公開ページの洗い出しと、サイトマップの作成",
+      "同業他社の予約サイトの機能調査と比較",
+    ],
+    env: ["HTML", "CSS", "JavaScript", "PHP", "Excel", "PowerPoint", "Microsoft Teams", "Outlook"],
+  },
   {
     period: "2026年2月〜2026年10月",
     employment: "業務委託",
@@ -94,7 +110,7 @@ export default function HomeCareer() {
               </div>
               <div className="career__main">
                 <h3>{career.title}</h3>
-                <p className="career__company">{career.company}<span>チーム規模：{career.team}</span></p>
+                <p className="career__company">{career.company}{career.team ? <span>チーム規模：{career.team}</span> : null}</p>
                 <ul className="career__tasks">
                   {career.tasks.map((task) => (
                     <li key={task}>{task}</li>
